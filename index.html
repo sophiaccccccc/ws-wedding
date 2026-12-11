@@ -365,10 +365,11 @@
     body.hero-entering .hero-inner{opacity:1;animation:none;transform:none}
     body.hero-entering .hero-inner > *{animation:heroPieceIn 2.05s cubic-bezier(.16,.72,.28,1) both}
     body.hero-entering .hero-logo{animation-delay:.15s}
-    body.hero-entering .names{animation-delay:1.4s}
-    body.hero-entering .hero-title-row{animation-delay:2.65s}
+    body.hero-entering .names{animation-delay:1.05s;animation-name:heroTextIn}
+    body.hero-entering .hero-title-row{animation-delay:1.8s;animation-name:heroTextIn}
     body.hero-entering .jp-title{animation-delay:1.38s}
-    body.hero-entering .hero-venue{animation-delay:4.2s}
+    body.hero-entering .hero-venue{animation-delay:2.55s;animation-name:heroTextIn}
+    @keyframes heroTextIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
     @keyframes heroPieceIn{
       0%{opacity:0;transform:translate3d(0,28px,0)}
       45%{opacity:.42}
@@ -484,7 +485,8 @@
       .countdown-farewell h2{font-size:clamp(21px,6vw,30px);letter-spacing:.05em;white-space:nowrap}
       .countdown-farewell p{font-size:20px}
     }
-    #journey .chapter h2{font-size:clamp(26px,5.5vw,64px);letter-spacing:.06em}
+    .chapter h2{max-width:100%;overflow-wrap:break-word}
+    @media(max-width:780px){.chapter h2{font-size:clamp(26px,7.5vw,32px);white-space:nowrap;overflow-wrap:normal}}
   </style>
 </head>
 <body class="opening-locked">
