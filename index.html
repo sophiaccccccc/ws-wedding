@@ -362,17 +362,17 @@
 
     body.opening-locked .hero-inner,
     body.opening-locked .hero-inner > *{opacity:0!important;animation:none!important}
-    body.hero-entering .hero-inner{opacity:1}
+    body.hero-entering .hero-inner{opacity:1;animation:none;transform:none}
     body.hero-entering .hero-inner > *{animation:heroPieceIn 2.05s cubic-bezier(.16,.72,.28,1) both}
     body.hero-entering .hero-logo{animation-delay:.15s}
-    body.hero-entering .names{animation-delay:.58s}
-    body.hero-entering .hero-title-row{animation-delay:1s}
+    body.hero-entering .names{animation-delay:1.4s}
+    body.hero-entering .hero-title-row{animation-delay:2.65s}
     body.hero-entering .jp-title{animation-delay:1.38s}
-    body.hero-entering .hero-venue{animation-delay:1.76s}
+    body.hero-entering .hero-venue{animation-delay:4.2s}
     @keyframes heroPieceIn{
-      0%{opacity:0;transform:translateY(28px);filter:blur(4px)}
-      45%{opacity:.42;filter:blur(2px)}
-      100%{opacity:1;transform:none;filter:blur(0)}
+      0%{opacity:0;transform:translate3d(0,28px,0)}
+      45%{opacity:.42}
+      100%{opacity:1;transform:translate3d(0,0,0)}
     }
     .opening-inner{position:relative;width:min(520px,100%);text-align:center;padding-top:92px}
     .opening-snowflake{
@@ -381,8 +381,8 @@
       opacity:0;transform:translate3d(calc(-50% - 14px),-48vh,0) scale(.42) rotate(-18deg);
       transform-origin:center;will-change:transform,opacity;
       backface-visibility:hidden;-webkit-backface-visibility:hidden;
-      animation:openingSnowFall 3.1s linear forwards,
-                openingSnowFloat 5.2s ease-in-out 3.15s infinite;
+      animation:openingSnowFall 4.5s linear forwards,
+                openingSnowFloat 5.2s ease-in-out 4.55s infinite;
       transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.22,.61,.36,1)
     }
     @keyframes openingSnowFall{
@@ -398,17 +398,17 @@
     .opening-title,.opening-subtitle{transition:opacity 2.5s ease,transform 2.5s ease,filter 2.5s ease}
     .opening-title{
       margin:16px 0 0;font-size:clamp(22px,4.2vw,30px);font-weight:400;letter-spacing:.16em;color:var(--deep);
-      animation:openingTextIn .9s ease 3.55s forwards
+      animation:openingTextIn 1.1s ease 5.1s forwards
     }
     .opening-subtitle{
       margin:12px 0 0;font-size:clamp(13px,2.6vw,16px);letter-spacing:.14em;color:#7895aa;
-      animation:openingTextIn .9s ease 4.5s forwards
+      animation:openingTextIn 1.1s ease 6.65s forwards
     }
     @keyframes openingTextIn{to{opacity:1;transform:none}}
     .opening-enter{
       margin-top:38px;padding:12px 10px;border:0;border-top:1px solid rgba(73,101,121,.22);border-bottom:1px solid rgba(73,101,121,.22);
       background:transparent;color:#567287;letter-spacing:.13em;cursor:pointer;
-      animation:openingTextIn .85s ease 5.55s forwards;
+      animation:openingTextIn 1.05s ease 8.25s forwards;
       transition:opacity 2.5s ease,transform 2.5s ease,letter-spacing .3s ease,color .3s ease,border-color .3s ease
     }
     .opening-enter:hover{letter-spacing:.18em;color:var(--deep);border-color:rgba(73,101,121,.4)}
@@ -416,6 +416,10 @@
     .opening-drift span{position:absolute;top:-12%;color:#9bb5c7;opacity:.15;animation:openingDrift linear infinite}
     @keyframes openingDrift{to{transform:translate3d(var(--x,30px),118vh,0) rotate(180deg)}}
     body.opening-locked{overflow:hidden}
+    .opening-cover{will-change:opacity}
+    .opening-title,.opening-subtitle,.opening-enter{will-change:opacity,transform}
+    body.opening-locked .weather-layer{visibility:hidden}
+    body.opening-locked .weather-layer > *{animation-play-state:paused}
 
     /* First-time Yuki moments prelude */
     .moments-prelude{
@@ -480,6 +484,7 @@
       .countdown-farewell h2{font-size:clamp(21px,6vw,30px);letter-spacing:.05em;white-space:nowrap}
       .countdown-farewell p{font-size:20px}
     }
+    #journey .chapter h2{font-size:clamp(26px,5.5vw,64px);letter-spacing:.06em}
   </style>
 </head>
 <body class="opening-locked">
@@ -487,8 +492,8 @@
     <div class="opening-drift" id="openingDrift" aria-hidden="true"></div>
     <div class="opening-inner">
       <div class="opening-snowflake" aria-hidden="true">❄</div>
-      <h1 class="opening-title">雪と芽吹く春</h1>
-      <p class="opening-subtitle">雪のある日々を　重ねてゆく</p>
+      <h1 class="opening-title">願幸福如雪</h1>
+      <p class="opening-subtitle">輕輕落在你身邊</p>
       <button class="opening-enter" id="openingEnter" type="button">開啟我們的喜帖</button>
     </div>
   </div>
@@ -502,7 +507,6 @@
         <time class="date" datetime="2027-03-06">2027.03.06</time>
         <h1>春雪如初</h1>
       </div>
-      <p class="jp-title">雪と芽吹く春</p>
       
     </div>
   </header>
@@ -514,7 +518,7 @@
         <p class="invitation-welcome">誠摯邀請你<br>與我們一同見證春日裡的幸福時刻</p>
         <div class="invitation-detail">
           <div class="invitation-field"><span class="invitation-label">日期</span><p class="invitation-date">2027.03.06 <span>星期六</span></p></div>
-          <div class="invitation-field"><span class="invitation-label">時間</span><p class="invitation-value">證婚儀式｜11:00<br>入席時間｜12:00</p></div>
+          <div class="invitation-field"><span class="invitation-label">時間</span><p class="invitation-value">證婚儀式｜10:30<br>入席時間｜11:30<br>開席時間｜12:00</p></div>
           <div class="invitation-field"><span class="invitation-label">地址</span><p class="invitation-value">孫立人將軍官邸（陸軍聯誼廳）<br><span class="invitation-address">臺北市中正區南昌路一段 136 號</span></p></div>
         </div>
         <div class="invitation-transport">
@@ -530,12 +534,11 @@
     </section>
 
     <section class="section reveal" id="journey">
-      <div class="story-intro">
+      <div class="story-intro" style="grid-template-columns:1fr">
         <div class="chapter">
           <span class="chapter-no">02</span>
-          <h2>此刻的我們</h2>
+          <h2>春光作序 歲月成詩</h2>
         </div>
-        <p class="story-copy">那些平凡而珍貴的瞬間</p>
       </div>
 
       <div class="gallery-shell" data-gallery="wedding">
@@ -565,8 +568,7 @@
         </div>
 
         <div class="yuki-copy">
-          <h3>春天如約而至<br>我們也相伴如初</h3>
-          <p class="jp-sub">雪のある日々を　重ねてゆく</p>
+          <h3>願幸福如雪<br>輕輕落在你身邊</h3>
           <p class="body-copy">Yuki 是我們生活裡最柔軟的陪伴<br>也是這場婚禮不可缺席的小小家人<br>從散步　旅行　到每一個平凡日常<br>她陪著我們慢慢把生活變成家的模樣</p>
           <button class="yuki-moments-card" id="openYukiMoments" type="button">
             <span class="yuki-moments-paw" aria-hidden="true">🐾</span>
@@ -688,74 +690,42 @@
         drift.appendChild(flake);
       }
       enter?.addEventListener("click",()=>{
-        enter.disabled=true;
-
+        if (enter.dataset.leaving) return;
+        enter.dataset.leaving="true";
         const title=cover.querySelector(".opening-title");
         const subtitle=cover.querySelector(".opening-subtitle");
         const snow=cover.querySelector(".opening-snowflake");
-        const textPieces=[title,subtitle,enter].filter(Boolean);
-
-        // 直接從元素目前畫面上的狀態開始淡出，避免取消淡入動畫時瞬間跳成透明。
-        textPieces.forEach((piece,index)=>{
-          const current=getComputedStyle(piece);
-          piece.style.animation="none";
-          piece.animate([
-            {
-              opacity:Number.parseFloat(current.opacity) || 1,
-              transform:current.transform === "none" ? "translateY(0)" : current.transform,
-              filter:"blur(0px)"
-            },
-            {
-              opacity:.72,
-              transform:"translateY(-2px)",
-              filter:"blur(.35px)",
-              offset:.42
-            },
-            {
-              opacity:0,
-              transform:"translateY(-8px)",
-              filter:"blur(2px)"
-            }
-          ],{
-            duration:2500,
-            delay:index*70,
-            easing:"cubic-bezier(.22,.61,.36,1)",
-            fill:"forwards"
+        const pieces=[title,subtitle,enter].filter(Boolean);
+        function freeze(el){
+          const cs=getComputedStyle(el);
+          const opacity=cs.opacity, transform=cs.transform;
+          el.style.transition="none";
+          el.style.opacity=opacity;
+          el.style.transform=transform;
+          el.style.animation="none";
+          return {opacity,transform};
+        }
+        const states=pieces.map(freeze);
+        enter.style.pointerEvents="none";
+        enter.setAttribute("aria-disabled","true");
+        pieces.forEach((el,i)=>{
+          el.animate([states[i],{opacity:0,transform:"translate3d(0,-8px,0)"}],{
+            duration:2500,delay:i*70,easing:"cubic-bezier(.22,.61,.36,1)",fill:"forwards"
           });
         });
-
-        // 文字還在最後一段淡出時，雪花就自然接著靠近，避免中間出現停頓段差。
-        window.setTimeout(()=>{
-          if(!snow) return;
-          const current=getComputedStyle(snow);
-          const fromTransform=current.transform;
-          const fromOpacity=current.opacity;
-          snow.style.animation="none";
-          snow.animate([
-            {offset:0,transform:fromTransform,opacity:fromOpacity},
-            {offset:.8,transform:"translate3d(-50%,8px,0) scale(1.58) rotate(48deg)",opacity:.82},
-            {offset:1,transform:"translate3d(-50%,18px,0) scale(2.4) rotate(64deg)",opacity:0}
-          ],{
-            duration:1600,
-            easing:"cubic-bezier(.35,.05,.2,1)",
-            fill:"forwards"
+        setTimeout(()=>{
+          if(!snow)return;
+          const state=freeze(snow);
+          snow.animate([state,{opacity:0,transform:"translate3d(-50%,18px,0) rotate(64deg) scale(2.4)"}],{
+            duration:1600,easing:"cubic-bezier(.35,.05,.2,1)",fill:"forwards"
           });
         },1550);
-
-        // 雪花接近尾聲時背景柔和退場，三段動畫彼此重疊，不再一段一段斷開。
-        window.setTimeout(()=>{
-          cover.classList.add("is-leaving");
-        },2650);
-
-        window.setTimeout(()=>{
-          document.body.classList.remove("opening-locked");
+        setTimeout(()=>{
           document.body.classList.add("hero-entering");
+          document.body.classList.remove("opening-locked");
         },3200);
-
-        window.setTimeout(()=>{
-          cover.remove();
-          document.body.classList.remove("hero-entering");
-        },7600);
+        setTimeout(()=>cover.classList.add("is-leaving"),2650);
+        setTimeout(()=>cover.remove(),4200);
       });
     })();
   </script>
