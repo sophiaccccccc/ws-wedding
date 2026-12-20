@@ -71,7 +71,9 @@
 
     .gallery-shell{position:relative}
     .gallery{position:relative;overflow:hidden;border-radius:180px 180px 12px 12px;background:linear-gradient(135deg,#edf6fb,#d7e8f2);box-shadow:0 24px 70px rgba(78,108,129,.10)}
-    .gallery.story-gallery{aspect-ratio:16/10}
+    .gallery-shell[data-gallery="wedding"]{width:100%;max-width:520px;margin-inline:auto}
+    .gallery.story-gallery{aspect-ratio:2/3;border-radius:50% 50% 12px 12px / 33.333% 33.333% 12px 12px}
+    .gallery.story-gallery .slide img{object-position:center center}
     .gallery.yuki-gallery{aspect-ratio:2/3;max-width:470px;margin-inline:auto;border-radius:180px 180px 14px 14px}
     .slides{height:100%;display:flex;transition:transform .65s cubic-bezier(.22,.61,.36,1);touch-action:pan-y}
     .slide{position:relative;min-width:100%;height:100%;display:grid;place-items:center;overflow:hidden;cursor:grab}
@@ -100,6 +102,7 @@
     .slide.loaded .placeholder{display:none}
     .gallery::after{content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.52);border-radius:156px 156px 7px 7px;pointer-events:none}
     .gallery.yuki-gallery::after{border-radius:156px 156px 8px 8px}
+    .gallery.story-gallery::after{border-radius:50% 50% 7px 7px / calc(33.333% - 7px) calc(33.333% - 7px) 7px 7px}
     .gallery-control{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(73,101,121,.19);border-radius:50%;background:rgba(255,255,255,.74);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;font-size:24px;color:#6e8da2}
     .gallery-control:hover{background:#fff}
     .gallery-control.prev{left:18px}.gallery-control.next{right:18px}
@@ -149,7 +152,8 @@
       .story-intro,.yuki-layout{grid-template-columns:1fr;gap:28px}
       .chapter{margin-bottom:30px}
       .chapter h2{font-size:47px}
-      .gallery.story-gallery{aspect-ratio:4/5}
+      .gallery.story-gallery{aspect-ratio:2/3;border-radius:50% 50% 10px 10px / 33.333% 33.333% 10px 10px}
+      .gallery.story-gallery::after{inset:16px;border-radius:50% 50% 6px 6px / calc(33.333% - 5px) calc(33.333% - 5px) 6px 6px}
       .gallery,.gallery.yuki-gallery{border-radius:110px 110px 10px 10px}
       .gallery::after,.gallery.yuki-gallery::after{inset:16px;border-radius:94px 94px 6px 6px}
       .gallery-control{width:38px;height:38px;font-size:20px}
@@ -487,6 +491,28 @@
     }
     .chapter h2{max-width:100%;overflow-wrap:break-word}
     @media(max-width:780px){.chapter h2{font-size:clamp(26px,7.5vw,32px);white-space:nowrap;overflow-wrap:normal}}
+    /* Yuki illustration: moments entrance, blessing and farewell */
+    .yuki-illustration{display:block;height:auto;object-fit:contain;max-width:100%}
+    .yuki-illustration[hidden]{display:none!important}
+    .yuki-moments-card{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .yuki-moments-copy{display:block;flex:1;min-width:0}
+    .moments-illustration{width:clamp(76px,9vw,110px);flex:0 0 auto}
+    .blessing-illustration{width:112px;max-height:128px;margin:0 auto 15px;animation:blessingIllustrationIn .65s ease both}
+    .blessing-illustration:not([hidden]) + .blessing-icon{display:none}
+    @keyframes blessingIllustrationIn{from{opacity:0}to{opacity:1}}
+    .blessing-dialog{max-height:calc(100dvh - 44px);overflow-y:auto}
+    .farewell-illustration{width:180px;margin:0 auto 25px}
+    @media(max-width:780px){
+      .moments-illustration{width:84px}
+      .yuki-moments-card{gap:10px}
+      .farewell-illustration{width:140px;margin-bottom:20px}
+    }
+    @media(max-width:360px){
+      .moments-illustration{width:64px}
+      .yuki-moments-title{font-size:17px}
+      .blessing-illustration{width:90px}
+    }
+    @media(prefers-reduced-motion:reduce){.blessing-illustration{animation:none}}
   </style>
 </head>
 <body class="opening-locked">
@@ -549,7 +575,7 @@
           <button class="gallery-control prev" type="button" aria-label="上一張">‹</button>
           <button class="gallery-control next" type="button" aria-label="下一張">›</button>
         </div>
-        <div class="gallery-meta"><div class="dots"></div><span class="counter">1 / 5</span></div>
+        <div class="gallery-meta"><div class="dots"></div><span class="counter">1 / 9</span></div>
       </div>
     </section>
 
@@ -573,10 +599,12 @@
           <h3>願幸福如雪<br>輕輕落在你身邊</h3>
           <p class="body-copy">Yuki 是我們生活裡最柔軟的陪伴<br>也是這場婚禮不可缺席的小小家人<br>從散步　旅行　到每一個平凡日常<br>她陪著我們慢慢把生活變成家的模樣</p>
           <button class="yuki-moments-card" id="openYukiMoments" type="button">
-            <span class="yuki-moments-paw" aria-hidden="true">🐾</span>
-            <span class="yuki-moments-title">Yuki 的重點小時刻</span>
-            <span class="yuki-moments-sub">從相遇的那一天起　每一步都是家的方向</span>
-            <span class="yuki-moments-link">翻開她的小小足跡　→</span>
+            <span class="yuki-moments-copy">
+              <span class="yuki-moments-title">Yuki 的重點小時刻</span>
+              <span class="yuki-moments-sub">從相遇的那一天起　每一步都是家的方向</span>
+              <span class="yuki-moments-link">翻開她的小小足跡　→</span>
+            </span>
+            <img class="yuki-illustration moments-illustration" src="yuki-illustration.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">
           </button>
         </div>
       </div>
@@ -628,6 +656,7 @@
       <div class="countdown-days" id="countdownDays">—</div>
       <p class="countdown-unit" id="countdownUnit">日</p>
       <div class="countdown-farewell">
+        <img class="yuki-illustration farewell-illustration" src="yuki-illustration.png" alt="Yuki" loading="lazy" decoding="async" onerror="this.hidden=true">
         <h2>春日將至　盼與你相見</h2>
         <p>Wayne　Sophia　Yuki</p>
       </div>
@@ -662,6 +691,7 @@
 
   <div class="blessing-modal" id="blessingModal" aria-hidden="true">
     <div class="blessing-dialog" role="dialog" aria-modal="true" aria-labelledby="blessingTitle">
+      <img class="yuki-illustration blessing-illustration" src="yuki-illustration.png" alt="" decoding="async" onerror="this.hidden=true">
       <span class="blessing-icon" id="blessingIcon">❄️</span>
       <h3 id="blessingTitle">謝謝你的祝福</h3>
       <p id="blessingMessage">你的寄語<br>已經飄進春天裡</p>
@@ -758,7 +788,7 @@
     const db = getFirestore(firebaseApp);
 
     const galleries = {
-      wedding: ["wedding01.jpg","wedding02.jpg","wedding03.jpg","wedding04.jpg","wedding05.jpg"],
+      wedding: ["wedding01.jpg","wedding02.jpg","wedding03.jpg","wedding04.jpg","wedding05.jpg","wedding06.jpg","wedding07.jpg","wedding08.jpg","wedding09.jpg"],
       yuki: ["yuki/yuki01.jpg","yuki/yuki02.jpg","yuki/yuki03.jpg","yuki/yuki04.jpg","yuki/yuki05.jpg"]
     };
 
@@ -769,7 +799,7 @@
       { photo:"moments/moment03.JPG", date:"2023.03.18", title:"全家福拍攝", note:"有些瞬間只有一次\n卻值得用一輩子珍藏" },
       { photo:"moments/moment04.JPEG", date:"2024.07.07", title:"寵物攝影初體驗", note:"想把妳每一個可愛的模樣\n都好好收藏在我們的回憶裡" },
       { photo:"moments/moment05.jpeg", date:"2025.07.05", title:"宜蘭慶生", note:"又陪妳走過了一個生日\n願往後的每一年都有妳的笑容" },
-      { photo:"", date:"", title:"待續", note:"" }
+      { photo:"moments/moment06.jpg", date:"2026.11.25", title:"婚紗照", note:"爸爸穿上西裝 媽媽穿上婚紗\n而妳只需要做自己 就是我們最幸福的模樣" }
     ];
 
     const galleryStates = {};
