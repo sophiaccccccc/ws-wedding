@@ -513,6 +513,12 @@
       .blessing-illustration{width:90px}
     }
     @media(prefers-reduced-motion:reduce){.blessing-illustration{animation:none}}
+    /* Mobile: keep the Yuki moments subtitle in two complete lines. */
+    @media(max-width:780px){
+      .yuki-moments-sub{font-size:clamp(11px,3.3vw,13px);letter-spacing:.025em}
+      .yuki-moments-sub .moments-sub-line{display:block;white-space:nowrap}
+      .yuki-moments-sub .moments-sub-space{display:none}
+    }
   </style>
 </head>
 <body class="opening-locked">
@@ -601,7 +607,7 @@
           <button class="yuki-moments-card" id="openYukiMoments" type="button">
             <span class="yuki-moments-copy">
               <span class="yuki-moments-title">Yuki 的重點小時刻</span>
-              <span class="yuki-moments-sub">從相遇的那一天起　每一步都是家的方向</span>
+              <span class="yuki-moments-sub"><span class="moments-sub-line">從相遇的那一天起</span><span class="moments-sub-space">　</span><span class="moments-sub-line">每一步都是家的方向</span></span>
               <span class="yuki-moments-link">翻開她的小小足跡　→</span>
             </span>
             <img class="yuki-illustration moments-illustration" src="yuki-illustration.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">
