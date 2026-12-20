@@ -810,7 +810,7 @@
       const slides = shell.querySelector(".slides");
       const dots = shell.querySelector(".dots");
       const counter = shell.querySelector(".counter");
-      galleryStates[name] = {index:0, timer:null};
+      galleryStates[name] = {index:0, timer:null, inView:false};
 
       files.forEach((file, i) => {
         const slide = document.createElement("div");
@@ -845,7 +845,20 @@
       }
       galleryStates[name].update=update;
       update();
-      startAuto(name);
+      const frame=shell.querySelector(".gallery");
+      const observer=new IntersectionObserver(entries=>{
+        const visible=entries[entries.length-1].intersectionRatio>=0.35;
+        const state=galleryStates[name];
+        if(state.inView===visible) return;
+        state.inView=visible;
+        if(visible) startAuto(name);
+        else stopAuto(name);
+      },{threshold:[0,0.35]});
+      observer.observe(frame);
+      document.addEventListener("visibilitychange",()=>{
+        if(document.hidden) stopAuto(name);
+        else if(galleryStates[name].inView) startAuto(name);
+      });
     }
 
     function goTo(name,index,userAction=false){
@@ -854,9 +867,14 @@
       galleryStates[name].update();
       if(userAction) startAuto(name);
     }
-    function startAuto(name){
+    function stopAuto(name){
       clearInterval(galleryStates[name].timer);
-      galleryStates[name].timer=setInterval(()=>goTo(name,galleryStates[name].index+1),5000);
+      galleryStates[name].timer=null;
+    }
+    function startAuto(name){
+      stopAuto(name);
+      if(!galleryStates[name].inView || document.hidden) return;
+      galleryStates[name].timer=setInterval(()=>goTo(name,galleryStates[name].index+1),4000);
     }
 
     document.querySelectorAll("[data-gallery]").forEach(buildGallery);
